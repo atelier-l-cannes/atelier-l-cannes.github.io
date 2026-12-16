@@ -10,7 +10,7 @@ const mail=(sujet,texte)=>{location.href=`mailto:${CONTACT}?subject=${encodeURIC
 const copy=(box,texte,label)=>{const c=document.createElement('button');c.type='button';c.textContent=label;c.onclick=async()=>{try{await navigator.clipboard.writeText(texte);c.textContent='Copié'}catch{c.textContent='La copie a été refusée par le navigateur'}};box.append(c)};
 /* Menu */
 const nav=$('nav');$('burger').onclick=()=>{const o=nav.classList.toggle('on');$('burger').setAttribute('aria-expanded',o)};
-/* Bandes : la souris les ouvre ; au doigt, un premier toucher ouvre, le second mène à la toile */
+/* Bandes : la souris les ouvre ; au doigt, un premier toucher ouvre, le second mène à l’œuvre */
 document.querySelectorAll('.strips').forEach(box=>{const all=[...box.children],open=s=>all.forEach(x=>x.classList.toggle('on',x===s));
  if(innerWidth>820)all.forEach(s=>{s.onpointerenter=e=>e.pointerType==='mouse'&&open(s);s.onfocus=()=>s.matches(':focus-visible')&&open(s);s.onclick=e=>{if(!s.classList.contains('on')){e.preventDefault();open(s)}}})});
 /* Toile seule / au mur */
@@ -22,7 +22,7 @@ const total=()=>cart.reduce((a,i)=>a+by(i).e,0);
 const draw=()=>{const n=cart.length;$('n').textContent=n;$('n').classList.toggle('on',!!n);$('bag').setAttribute('aria-label',`Panier, ${n} œuvre${n>1?'s':''}`);
  document.querySelectorAll('[data-add]').forEach(b=>b.textContent=cart.includes(b.dataset.add)?'Voir le panier':'Ajouter au panier');
  if(!$('basket'))return;$('void').hidden=!!n;$('basket').hidden=!n;
- $('items').innerHTML=cart.map(by).map(w=>`<div class="it"><a href="${R}oeuvres/${w.id}/"><img src="${img(w.id,'-640')}" alt="${w.t}"></a><div><h3><a href="${R}oeuvres/${w.id}/">${w.t}</a></h3><p>70 × 50 cm, sans cadre</p><button type="button" data-rm="${w.id}" aria-label="Retirer ${w.t}">Retirer</button></div><b>${eur(w.e)}</b></div>`).join('');
+ $('items').innerHTML=cart.map(by).map(w=>`<div class="it"><a href="${R}oeuvres/${w.id}/"><img src="${img(w.id,'-640')}" alt="${w.t}"></a><div><h3><a href="${R}oeuvres/${w.id}/">${w.t}</a></h3><p>Sur papier, 70 × 50 cm, sans cadre</p><button type="button" data-rm="${w.id}" aria-label="Retirer ${w.t}">Retirer</button></div><b>${eur(w.e)}</b></div>`).join('');
  $('tot').textContent=eur(total());$('ship').textContent=total()>=250?'Offerte':'Calculée ensuite'};
 let tm;const toast=i=>{document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.innerHTML=`<img src="${img(i,'-640')}" alt=""><div>${by(i).t} est dans votre panier<br><a href="${R}panier/">Voir le panier</a></div>`;document.body.append(d);clearTimeout(tm);tm=setTimeout(()=>d.remove(),5000)};
 document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),r=e.target.closest('[data-rm]');
@@ -31,7 +31,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-add]'),r=e
 load();draw();addEventListener('pageshow',()=>{load();draw()});addEventListener('storage',()=>{load();draw()});
 if($('pay')){if(CONTACT){$('paynote').textContent='Votre commande part par e-mail. Lucie vous répond pour confirmer la livraison et le paiement.'}else{$('pay').disabled=true;$('pay').style.cursor='default';$('paynote').textContent='Les commandes en ligne ne sont pas encore ouvertes. Votre sélection reste enregistrée sur cet appareil.'}
  $('pay').onclick=()=>{const t=`Bonjour Lucie,\n\nJe souhaite commander :\n${cart.map(by).map(w=>`- ${w.t}, ${eur(w.e)}`).join('\n')}\n\nTotal : ${eur(total())}\n\nMon nom :\nMon adresse de livraison :\nMon téléphone :\n`;mail('Commande Atelier L',t);const s=$('pstate');s.textContent=`Votre messagerie s’ouvre avec la commande prête à envoyer. Sinon, écrivez à ${CONTACT}.`;copy(s,t,'Copier la commande')}}
-/* Page d'une toile */
+/* Page d'une œuvre */
 if($('zoom')){const z=$('zoom'),im=z.firstElementChild,pan=e=>{const b=z.getBoundingClientRect();im.style.transformOrigin=`${(e.clientX-b.left)/b.width*100}% ${(e.clientY-b.top)/b.height*100}%`};
  z.onclick=e=>{if(e.detail)pan(e);else im.style.transformOrigin='50% 40%';z.classList.toggle('big')};z.onpointermove=e=>e.pointerType==='mouse'&&z.classList.contains('big')&&pan(e);
  const barre=new IntersectionObserver(([e])=>$('buy').classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0));barre.observe($('acts'))}
@@ -58,6 +58,6 @@ if($('form')){
  const s=$('state');if(!CONTACT){s.textContent='Les demandes en ligne ne sont pas encore ouvertes. Vous pouvez déjà préparer la vôtre et la copier.';$('send').textContent='Préparer ma demande';s.style.order=-1}
  $('form').onsubmit=e=>{e.preventDefault();const d=new FormData($('form')),v=k=>d.get(k)||'-';if(d.get('website'))return;s.style.order='';
   const t=`Bonjour Lucie,\n\n${v('message')}\n\nType d’œuvre : ${v('artworkType')}\nFormat : ${v('format')}\nBudget : ${v('budget')}\nCouleurs : ${d.getAll('color').join(', ')||'-'}\n\n${v('name')}\n${v('email')}\n${d.get('phone')||''}`;
-  if(CONTACT){mail('Demande de toile sur mesure',t);s.textContent=`Votre messagerie s’ouvre avec la demande prête à envoyer. Sinon, écrivez à ${CONTACT}.`}else s.textContent='Votre demande est prête, mais elle n’a pas été envoyée.';
+  if(CONTACT){mail('Demande d’œuvre sur mesure',t);s.textContent=`Votre messagerie s’ouvre avec la demande prête à envoyer. Sinon, écrivez à ${CONTACT}.`}else s.textContent='Votre demande est prête, mais elle n’a pas été envoyée.';
   copy(s,t,'Copier ma demande')}}
 }

@@ -10,7 +10,7 @@ Dans `js/site.js`, première ligne de réglage : mettre l’adresse e-mail qui r
 
 - `index.html` : accueil
 - `oeuvres/` : la collection et une page par toile
-- `essayer/` : essai d’une toile sur un mur
+- `essayer/` : essai d’une œuvre sur un mur
 - `artiste/`, `sur-mesure/`, `infos/`, `panier/`
 - `css/site.css`, `js/site.js`, `img/`, `fonts/`
 

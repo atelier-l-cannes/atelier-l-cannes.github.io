@@ -233,3 +233,52 @@ form fieldset{border:0;margin:0;padding:0}
 /* Ajout au panier */
 .toast{position:fixed;right:24px;top:84px;z-index:30;display:flex;align-items:center;gap:16px;padding:14px 18px;background:var(--menthe);font-weight:600;animation:drop .3s cubic-bezier(.2,.75,.2,1)}.toast img{width:48px;height:64px;object-fit:cover}.toast a{display:inline-block;padding:8px 0}
 @keyframes drop{from{transform:translateY(-20px);opacity:0}}@media(max-width:820px){.toast{left:16px;right:16px;top:74px}}
+
+/* ==== Esprit plage de la Croisette : toile claire, festons, arcades ==== */
+@font-face{font-family:Belleza;src:url(../fonts/belleza-latin-400-normal.woff2) format("woff2");font-display:swap}
+:root{--blanc:#fffbf3;--toile:#fffbf3;--f:clamp(26px,3vw,38px)}
+body,.top,.piece,.others,.toast,.buy{background-color:var(--toile)}
+h1,h2,.price,.sum .t,.cap h3,.cap b,.it h3,.strip span,.about .s,.logo,.steps h3,.info dt,.qa h2,.quote p{font-family:Belleza,"Familjen",sans-serif;font-weight:400;letter-spacing:-.005em}
+h1,h2{line-height:1.06}.say h1{font-size:clamp(44px,5vw,78px)}.say{padding-right:clamp(14px,2vw,30px)}.quote p{font-size:clamp(44px,6.4vw,92px)}h2{font-size:clamp(38px,4.8vw,66px)}.pagehead h1{font-size:clamp(46px,6.2vw,88px)}.about h1{font-size:clamp(44px,5vw,74px)}
+.cap h3,.cap b{font-size:26px}.logo{font-size:27px}.info dt,.steps h3,.it h3{font-size:25px}.qa h2{font-size:30px}.price{font-size:36px}.about .s{font-size:22px}
+/* Feston : demi-cercles de toile avec un liseré, comme le bord d'un parasol */
+.top>div,.hero,.made,.try,.tint,.mos .head{position:relative}
+.top::after,.hero::after,.made::after,.mos .head::after,.tint.fest::after{content:"";position:absolute;left:0;right:0;top:100%;height:calc(var(--f)*.66);z-index:3;pointer-events:none;
+ background:radial-gradient(circle at 50% 0,var(--a) 0 calc(var(--f)*.49),var(--l) calc(var(--f)*.5) calc(var(--f)*.6),#0000 calc(var(--f)*.61)) 0 0/var(--f) 100% round no-repeat}
+.top::after{--a:var(--toile);--l:var(--orange)}.hero::after,.made::after{--a:var(--bleu);--l:var(--rose)}.mos .head::after{--a:var(--jaune);--l:var(--fuchsia)}.tint.fest::after{--a:var(--t);--l:var(--bleu)}
+.hero,.made,.mos .head{z-index:2}.top nav.on{z-index:4}
+/* Arcade de l'accueil */
+.hero{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+.hero .strips{gap:clamp(6px,.9vw,14px);padding:calc(var(--f)*.66 + clamp(22px,3.4vw,52px)) clamp(14px,3vw,48px) 0 0}
+.strip{border-radius:999px 999px 0 0}.strip span{left:50%;bottom:22px;transform:translateX(-50%);padding:10px 24px;border-radius:99px;background:var(--toile);text-align:center;font-size:21px;line-height:1.15}
+.hero .strip{animation:rise .95s cubic-bezier(.2,.75,.2,1) backwards}@keyframes rise{from{transform:translateY(102%)}}
+.hero .strips{overflow:hidden}.strip:focus-visible{outline-offset:-6px}
+.others .strips{gap:clamp(6px,.9vw,14px);padding-inline:var(--g)}
+/* La collection : une niche claire dans chaque mur */
+.mos .head{padding-block:clamp(60px,7vw,104px) clamp(34px,3.6vw,52px)}.mos .row:first-child .work{padding-top:calc(var(--f)*.66 + clamp(26px,3vw,46px))}
+.mos .work{padding:clamp(28px,3vw,46px) clamp(20px,3.2vw,52px) clamp(18px,2vw,30px)}
+.arch{position:relative;display:grid;justify-items:center;align-items:end;flex:1;padding:21% 15% 11%;background:var(--toile);border-radius:999px 999px 0 0;overflow:hidden;text-decoration:none}
+.mos .arch .pic{width:100%;aspect-ratio:var(--r);margin:0;box-shadow:0 16px 26px -16px #0d0a4a99}
+.arch .m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.mur .arch .m{opacity:1}
+.arch:hover+.cap h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.mos .note{background:var(--toile);color:var(--doux)}
+/* Formes douces */
+.btn,.mine,.seg,.chips label{border-radius:99px}.seg{overflow:hidden}.toast,.sum,.state{border-radius:18px}
+form input:not([type=radio],[type=checkbox]),form select,form textarea{border-radius:14px;background:var(--toile)}
+.steps li::before,.chips i{border-radius:50%}.bag b{border-radius:99px}.opts button{border-radius:50%}.opts .th{border-radius:99px 99px 0 0}
+.pal{border-radius:99px;overflow:hidden}.pair img{border-radius:0}
+/* Cabine rayée derrière la toile */
+.wallc{background:repeating-linear-gradient(90deg,var(--c) 0 clamp(34px,4.4vw,64px),color-mix(in srgb,var(--c) 72%,var(--toile)) 0 clamp(68px,8.8vw,128px))}
+.piece .wallc{padding-top:calc(var(--f)*.66 + clamp(22px,4vw,60px))}
+/* L'artiste et l'essai : images en arche */
+.artist figure{min-height:0;padding:calc(var(--f)*.66 + clamp(26px,4vw,60px)) clamp(22px,4vw,64px) 0;display:flex}
+.artist figure img{position:static;aspect-ratio:.82;height:auto;border-radius:999px 999px 0 0;object-position:50% 22%}
+.artist figcaption{left:50%;bottom:22px;transform:translateX(-50%);padding:8px 20px;border-radius:99px;background:var(--toile);white-space:nowrap}
+.situ figcaption,.teaser img{border-radius:0}.situ figcaption{background:var(--toile);left:var(--g);bottom:22px;border-radius:99px;padding:8px 20px}
+.mg img,.pals img{border-radius:99px 99px 0 0}.mg img{aspect-ratio:.7}.mg span,.pals span:not(.pal){font-family:Belleza,"Familjen",sans-serif;font-weight:400;font-size:21px}.mg a{text-align:center}
+.try .pagehead,.tint .pagehead{padding-top:calc(var(--f)*.66 + clamp(40px,5vw,72px))}.order{padding-top:calc(var(--f)*.66 + clamp(52px,7vw,96px))}
+.tip .plan{padding:0}.tint.fest+*{padding-top:calc(var(--f)*.66 + clamp(34px,5vw,70px))}.tint.fest+.tip{padding-top:0}.tint.fest+.tip .plan{margin-top:0}
+.info{padding-top:calc(var(--f)*.66 + clamp(50px,7vw,92px))}.works.mos{padding:0}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.say{padding-top:calc(var(--f)*.66 + 30px)}.hero .strips{padding:6px 14px 0;height:min(60svh,480px)}.strip span{font-size:17px;bottom:16px;padding:8px 14px;white-space:normal;width:max-content;max-width:calc(100% - 18px);border-radius:22px}
+ .artist figure img{aspect-ratio:.9}.others .strips{padding-inline:14px}.top nav.on{padding-top:10px}.top nav a{font-family:Belleza,sans-serif;font-weight:400;font-size:30px}.logo{font-size:25px}}
+@media(max-width:560px){.mos .wrapw{grid-template-columns:minmax(0,1fr)}.mos .work{padding:34px 34px 20px}.mos .cap{display:grid}.mos .cap b{margin:0}.cap h3,.cap b{font-size:25px}}

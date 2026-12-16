@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commander une toile sur mesure, Atelier L</title>
+<meta name="description" content="Décrivez votre idée, vos couleurs et le format souhaité. Lucie étudie personnellement chaque demande.">
+<link rel="canonical" href="https://atelier-l-cannes.github.io/sur-mesure/">
+<meta property="og:type" content="website"><meta property="og:locale" content="fr_FR"><meta property="og:site_name" content="Atelier L">
+<meta property="og:title" content="Commander une toile sur mesure, Atelier L"><meta property="og:description" content="Décrivez votre idée, vos couleurs et le format souhaité. Lucie étudie personnellement chaque demande."><meta property="og:url" content="https://atelier-l-cannes.github.io/sur-mesure/"><meta property="og:image" content="https://atelier-l-cannes.github.io/img/partage.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#020188">
+<link rel="icon" href="../img/icone.png"><link rel="apple-touch-icon" href="../img/icone.png">
+<link rel="preload" href="../fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+
+</head>
+<body data-root="../">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div>
+  <a class="logo" href="../"><span class="sig" aria-hidden="true"></span>Atelier L</a>
+  <nav id="nav" aria-label="Navigation principale"><a href="../oeuvres/">Œuvres</a><a href="../essayer/">Essayer chez vous</a><a href="../artiste/">L’artiste</a><a href="../sur-mesure/" aria-current=page>Sur mesure</a><a href="../conseils/">Conseils</a></nav>
+  <a class="bag" id="bag" href="../panier/">Panier <b id="n">0</b></a>
+  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</div></header>
+<main id="contenu">
+<section class="order" id="commande"><div class="in">
+  <div>
+    <h1 style="font-size:clamp(38px,4.6vw,64px)">Une œuvre créée pour vous</h1>
+    <p class="lead">Décrivez votre idée, vos couleurs et le format souhaité. Lucie étudie personnellement chaque demande.</p>
+    <ol class="steps">
+      <li style="--c:var(--orange)"><h3>Votre idée</h3><p>Une ambiance, un souvenir, des couleurs ou un lieu à habiller.</p></li>
+      <li style="--c:var(--rose)"><h3>La proposition</h3><p>Format, délai et prix sont confirmés avec vous avant toute création.</p></li>
+      <li style="--c:var(--menthe)"><h3>La création</h3><p>Votre œuvre est peinte à la main, signée, puis préparée avec soin.</p></li>
+    </ol>
+  </div>
+  <form id="form">
+    <div><label class="f" for="name">Nom complet</label><input id="name" name="name" required maxlength="100" autocomplete="name"></div>
+    <div><label class="f" for="email">Adresse e-mail</label><input id="email" name="email" type="email" required maxlength="160" autocomplete="email"></div>
+    <div><label class="f" for="type">Type d’œuvre</label><select id="type" name="artworkType" required><option value="">Choisir</option><option>Peinture figurative</option><option>Composition graphique</option><option>Nature morte</option><option>Je souhaite être conseillé·e</option></select></div>
+    <div><label class="f" for="phone">Téléphone <span class="opt">(facultatif)</span></label><input id="phone" name="phone" type="tel" maxlength="40" autocomplete="tel"></div>
+    <fieldset class="w"><legend>Format souhaité</legend><div class="chips">
+      <label><input type="radio" id="f1" name="format" value="Petit — jusqu’à 40 cm" required>Petit, jusqu’à 40 cm</label><label><input type="radio" id="f2" name="format" value="Moyen — 40 à 80 cm">Moyen, 40 à 80 cm</label><label><input type="radio" id="f3" name="format" value="Grand — plus de 80 cm">Grand, plus de 80 cm</label><label><input type="radio" id="f4" name="format" value="Format à définir">À définir</label></div></fieldset>
+    <fieldset class="w"><legend>Budget envisagé</legend><div class="chips">
+      <label><input type="radio" id="b1" name="budget" value="Moins de 300 €" required>Moins de 300&nbsp;€</label><label><input type="radio" id="b2" name="budget" value="300 à 500 €">300 à 500&nbsp;€</label><label><input type="radio" id="b3" name="budget" value="500 à 800 €">500 à 800&nbsp;€</label><label><input type="radio" id="b4" name="budget" value="Plus de 800 €">Plus de 800&nbsp;€</label></div></fieldset>
+    <fieldset class="w"><legend>Vos couleurs <span class="opt">(facultatif, plusieurs choix possibles)</span></legend><div class="chips" id="cols"></div></fieldset>
+    <div class="w"><label class="f" for="message">Votre projet</label><textarea id="message" name="message" required minlength="20" maxlength="2000" placeholder="La pièce qui l’accueillera, les œuvres qui vous plaisent, une date à respecter…"></textarea></div>
+    <div class="hp" aria-hidden="true"><label>Site web<input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="w end"><button class="btn o" id="send">Envoyer ma demande</button><p>Vos informations servent uniquement à étudier votre demande.</p></div>
+    <div class="w state" id="state" role="status" aria-live="polite"></div>
+  </form>
+</div></section>
+</main>
+<footer class="foot"><div class="lemons" role="img" aria-label="Frise de citrons, détail de la toile Moure Rouge"></div>
+  <div class="in"><a class="logo" href="../"><span class="sig" aria-hidden="true"></span>Atelier L</a><nav aria-label="Pied de page"><a href="../oeuvres/">Œuvres</a><a href="../essayer/">Essayer chez vous</a><a href="../artiste/">L’artiste</a><a href="../sur-mesure/">Sur mesure</a><a href="../conseils/">Conseils</a><a href="../infos/">Livraison et questions</a></nav><p>L’art près de chez vous. © 2026 Lucie Leclercq</p></div>
+</footer>
+<script src="../js/site.js" defer></script>
+</body>
+</html>

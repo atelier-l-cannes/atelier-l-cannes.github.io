@@ -12,7 +12,7 @@ const copy=(box,texte,label)=>{const c=document.createElement('button');c.type='
 const nav=$('nav');$('burger').onclick=()=>{const o=nav.classList.toggle('on');$('burger').setAttribute('aria-expanded',o)};
 /* Bandes : la souris les ouvre ; au doigt, un premier toucher ouvre, le second mène à la toile */
 document.querySelectorAll('.strips').forEach(box=>{const all=[...box.children],open=s=>all.forEach(x=>x.classList.toggle('on',x===s));
- all.forEach(s=>{s.onpointerenter=e=>e.pointerType==='mouse'&&open(s);s.onfocus=()=>s.matches(':focus-visible')&&open(s);s.onclick=e=>{if(!s.classList.contains('on')){e.preventDefault();open(s)}}})});
+ if(innerWidth>820)all.forEach(s=>{s.onpointerenter=e=>e.pointerType==='mouse'&&open(s);s.onfocus=()=>s.matches(':focus-visible')&&open(s);s.onclick=e=>{if(!s.classList.contains('on')){e.preventDefault();open(s)}}})});
 /* Toile seule / au mur */
 if($('works')){const m=v=>{$('works').classList.toggle('mur',v);$('mur').setAttribute('aria-pressed',v);$('solo').setAttribute('aria-pressed',!v)};$('mur').onclick=()=>m(true);$('solo').onclick=()=>m(false)}
 /* Panier */

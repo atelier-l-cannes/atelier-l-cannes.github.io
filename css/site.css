@@ -303,3 +303,46 @@ form input:not([type=radio],[type=checkbox]),form select,form textarea{border-ra
  .strip,.strip.on{flex:0 0 min(72vw,360px);scroll-snap-align:start}.strip.on{order:-1}.strip .slice{display:none}.strip .whole{opacity:1;font-size:23px}
  .artist figure img{aspect-ratio:.9}.top nav.on{padding-top:10px}.top nav a{font-family:Belleza,sans-serif;font-weight:400;font-size:30px}.logo{font-size:25px}}
 @media(max-width:560px){.mos .wrapw{grid-template-columns:minmax(0,1fr)}.mos .work{padding:34px 34px 20px}.mos .cap{display:grid}.mos .cap b{margin:0}.cap h3,.cap b{font-size:25px}}
+
+/* ==== Palette du Sud : plâtre, sauge, rose poudré, ocre, terre cuite ==== */
+:root{--bleu:#2a3068;--orange:#b4593c;--jaune:#f1dfb9;--fuchsia:#8f4129;--menthe:#dfe3d0;--rose:#eed8cc;--blanc:#faf6ee;--toile:#faf6ee;--encre:#262a4e;--doux:#5c5d70;--sauge:#b7bf9f;--sauge-fonce:#56623f}
+.btn.o{color:var(--toile)}.btn.o:hover{background:var(--fuchsia);color:#fff}
+.bag b{background:var(--sauge)}.bag b.on{background:var(--orange)}.top nav.on{background:var(--menthe)}
+/* Accueil */
+.hero{background:#cdd3ba;color:var(--encre)}.say p{color:var(--encre)}
+.strip.on{box-shadow:inset 0 0 0 clamp(6px,.7vw,10px) #faf6ee}
+/* Niches : un mur de plâtre, un cadre sauge, comme dans un patio */
+.mos .work{background:var(--toile)}.mos .row{padding-inline:calc(var(--g) - clamp(14px,1.8vw,28px))}.mos .work{padding:clamp(14px,1.6vw,24px) clamp(14px,1.8vw,28px) clamp(26px,3vw,46px)}
+.arch{background:var(--c);border:clamp(8px,.85vw,13px) solid var(--sauge);border-bottom-width:0;padding:21% 15% 12%}
+.mos .cap{padding-top:18px;border-top:clamp(5px,.5vw,7px) solid var(--sauge)}
+.mos .note{padding-inline:var(--g);padding-block:0 34px}
+.more{padding-top:10px}
+.doors .btn,.doors a:hover .btn{background:var(--bleu)}.doors a:hover .btn{background:var(--fuchsia)}
+/* Arches des photos : même encadrement */
+.artist figure img{border:clamp(8px,.85vw,13px) solid var(--toile);border-bottom:0}
+.mg img{border:6px solid var(--toile);border-bottom:0}
+.wallc{background:repeating-linear-gradient(90deg,var(--c) 0 clamp(34px,4.4vw,64px),color-mix(in srgb,var(--c) 62%,var(--toile)) 0 clamp(68px,8.8vw,128px))}
+.quote{background:var(--orange)}.quote .btn.o{background:var(--toile);color:var(--encre)}
+/* Sur mesure */
+.order{background:var(--sauge-fonce)}.order .lead,.steps p{color:#f0eee2}.opt,.end p{color:#dfe3d0}.chips label{border-color:#aab391}.order .btn.o{background:var(--toile);color:var(--encre)}.order .btn.o:hover{background:var(--jaune)}.order :focus-visible{outline-color:var(--jaune)}
+.sum{background:var(--menthe)}.lemons{height:clamp(52px,5.6vw,80px)}
+@media(max-width:560px){.mos .work{padding:16px 30px 34px}.mos .row{padding:0}}
+.hero{background:#efa67c}.hero .btn.o{background:var(--bleu);color:var(--toile)}.hero .btn.o:hover{background:#fff;color:var(--encre)}
+:root{--volet:#35698f;--menthe:#e2e6d3;--rose:#f5dccb;--orange:#c05a34;--fuchsia:#994224}
+.quote{background:var(--volet)}
+.artist.mini,.home .artist{background:var(--toile)}
+.doors a:first-child{background:var(--menthe)}.doors a:last-child{background:#cfdfe6}
+.sum{background:var(--menthe)}
+/* Les œuvres en beaux livres : des tranches toilées, une couverture ouverte */
+.hero .strips,.others .strips{gap:clamp(4px,.45vw,7px);align-items:flex-end}
+.strip,.strip.on{border-radius:3px 3px 0 0;box-shadow:inset 7px 0 8px -6px #0003,inset -5px 0 8px -6px #0002;color:var(--t);height:100%}
+.strip:not(.on):nth-child(2n){height:94%}.strip:not(.on):nth-child(3n){height:97%}
+.strip{transition:flex-grow .65s cubic-bezier(.2,.75,.2,1),height .65s cubic-bezier(.2,.75,.2,1)}
+.dos{position:absolute;left:50%;top:26px;writing-mode:vertical-rl;text-orientation:sideways;transform:translateX(-50%) rotate(180deg);font:400 clamp(20px,2vw,29px)/1 Belleza,sans-serif;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;transition:opacity .2s}
+.strip .slice{inset:auto 0 0;height:30%}
+.strip.on .dos{opacity:0}
+.strip .whole,.strip.on .whole{padding:7cqh 7cqw 5cqh;justify-content:space-between;color:var(--t)}
+.strip .whole b{margin:0;font-size:clamp(26px,9.6cqw,46px);line-height:1.02;text-transform:uppercase;letter-spacing:.03em;white-space:normal;text-wrap:balance;text-align:center;width:88cqw}
+.strip .whole img{width:min(74cqw,calc((100cqh - 270px)*var(--r)));margin:auto;box-shadow:none}
+.strip .whole em{font-size:20px}.strip .whole em+em{opacity:.85;margin-top:4px}
+@media(max-width:820px){.dos{display:none}.strip:not(.on):nth-child(n){height:100%}.strip .whole em{font-size:18px}.strip .whole img{width:min(70cqw,calc((100cqh - 225px)*var(--r)))}.strip .whole,.strip.on .whole{padding-block:5cqh 4cqh}.hero .strips,.others .strips{gap:10px}}

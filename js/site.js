@@ -2,7 +2,7 @@
    CONTACT : l'adresse e-mail qui reçoit les commandes et les demandes sur mesure.
    Tant qu'elle est vide, le site indique que les commandes ne sont pas encore ouvertes. */
 const CONTACT='';
-const W=[{"id": "moure-rouge", "t": "Moure Rouge", "e": 380, "r": 0.75}, {"id": "envol-bleu", "t": "L’Envol bleu", "e": 290, "r": 0.6825}, {"id": "nature-morte-poires", "t": "Nature morte aux poires", "e": 360, "r": 0.8003}, {"id": "ete-graphique", "t": "Été graphique", "e": 340, "r": 0.75}, {"id": "jardin-interieur", "t": "Jardin intérieur", "e": 420, "r": 0.7296}, {"id": "composition-azur", "t": "Composition azur", "e": 390, "r": 0.7554}];
+const W=[{"id": "moure-rouge", "t": "Moure Rouge", "e": 320, "r": 0.75}, {"id": "envol-bleu", "t": "L’Envol bleu", "e": 290, "r": 0.6825}, {"id": "nature-morte-poires", "t": "Nature morte aux poires", "e": 320, "r": 0.8003}, {"id": "ete-graphique", "t": "Été graphique", "e": 320, "r": 0.75}, {"id": "jardin-interieur", "t": "Jardin intérieur", "e": 350, "r": 0.7296}, {"id": "composition-azur", "t": "Composition azur", "e": 320, "r": 0.7554}];
 {
 const $=i=>document.getElementById(i),R=document.body.dataset.root,by=i=>W.find(w=>w.id===i),eur=n=>n.toLocaleString('fr-FR')+' €',img=(i,s='')=>`${R}img/${i}${s}.webp`;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;

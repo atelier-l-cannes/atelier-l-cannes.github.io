@@ -66,7 +66,7 @@ const MURS=[['Sable',''],['Blanc','#f3eee4'],['Vert sauge','#b9c3a6'],['Rose','#
  repeint=(m,c)=>{m.classList.toggle('on',!!c);m.style.setProperty('--mu',c||'none')};
 /* Essai : le salon ou une photo, à l’échelle, et comparaison de deux œuvres */
 if($('duo')){
- const duo=$('duo'),vues=[...duo.children],st=vues.map(v=>v.querySelector('.stage')),hg=vues.map(v=>v.querySelector('.hang')),murs=vues.map(v=>v.querySelector('.mur')),picks=[...document.querySelectorAll('[data-pick]')],[un,deux]=$('mode').children;
+ const duo=$('duo'),vues=[...duo.children],st=vues.map(v=>v.querySelector('.stage')),hg=vues.map(v=>v.querySelector('.hang')),murs=vues.map(v=>v.querySelector('.paroi')),picks=[...document.querySelectorAll('[data-pick]')],[un,deux]=$('mode').children;
  let x=0,y=0,g,url,fond,ratio=1536/1022,S=330,teinte='',choix=[],cadre='';/* x et y : part de la hauteur de la photo. S : centimètres représentés par cette hauteur */
  const H=()=>st[0].clientHeight||1,move=()=>hg.forEach(h=>{h.style.setProperty('--x',x*H()+'px');h.style.setProperty('--y',y*H()+'px')});
  const taille=()=>{const c=duo.classList.contains('deux'),p=innerWidth<=820,pile=c&&p&&ratio>1.15,dispo=pile?duo.clientWidth-16:c?(duo.clientWidth-(p?22:80))/2:Math.min(duo.clientWidth-(p?16:0),1500),l=Math.min(dispo,Math.min(innerHeight*.8,p?560:760)*ratio);duo.classList.toggle('pile',pile);duo.style.setProperty('--lw',l+'px');duo.style.setProperty('--lh',l/ratio+'px');duo.style.setProperty('--S',S);move();trace()};
@@ -100,7 +100,7 @@ if($('duo')){
   h.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();x+=d[0]*.016;y+=d[1]*.016;lim(st[n])}}});
  const i=location.hash.slice(1);hang(0,by(i)?i:'moure-rouge');salon($('walls').children[0]);mode(false);addEventListener('resize',taille)}
 /* Conseils : une pièce autour de l’œuvre */
-if($('scene')){const sc=$('scene'),ac=sc.querySelector('.acc'),im=ac.firstElementChild,mu=sc.querySelector('.mur'),A={
+if($('scene')){const sc=$('scene'),ac=sc.querySelector('.acc'),im=ac.firstElementChild,mu=sc.querySelector('.paroi'),A={
  'moure-rouge':['lampe coussin','La lampe moutarde reprend les citrons de la bande orange, et le coussin terracotta prolonge les rouges.'],
  'envol-bleu':['rayures lampe','Les rayures bleues répondent au ciel de l’œuvre, et la lampe moutarde à ses fleurs jaunes.'],
  'nature-morte-poires':['vase rayures','Le vase en terre cuite reprend le brun de la table, et les rayures le bleu de la jarre.'],
